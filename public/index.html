@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diamond Inventory</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Diamond Inventory</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/admin.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/login.html">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/signup.html">Register</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <h1>Welcome to Diamond Inventory</h1>
+        <p>Manage your diamond collection efficiently.</p>
+
+        <div class="card mt-4">
+            <div class="card-header">
+                Add New Diamond
+            </div>
+            <div class="card-body">
+                <form id="addDiamondForm">
+                    <div class="mb-3">
+                        <label for="carat" class="form-label">Carat</label>
+                        <input type="number" class="form-control" id="carat" step="0.01" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="cut" class="form-label">Cut</label>
+                        <select class="form-select" id="cut" required>
+                            <option value="">Select Cut</option>
+                            <option value="Excellent">Excellent</option>
+                            <option value="Very Good">Very Good</option>
+                            <option value="Good">Good</option>
+                            <option value="Fair">Fair</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="color" class="form-label">Color</label>
+                        <select class="form-select" id="color" required>
+                            <option value="">Select Color</option>
+                            <option value="D">D (Colorless)</option>
+                            <option value="E">E</option>
+                            <option value="F">F</option>
+                            <option value="G">G</option>
+                            <option value="H">H</option>
+                            <option value="I">I</option>
+                            <option value="J">J (Near Colorless)</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="clarity" class="form-label">Clarity</label>
+                        <select class="form-select" id="clarity" required>
+                            <option value="">Select Clarity</option>
+                            <option value="FL">FL (Flawless)</option>
+                            <option value="IF">IF (Internally Flawless)</option>
+                            <option value="VVS1">VVS1</option>
+                            <option value="VVS2">VVS2</option>
+                            <option value="VS1">VS1</option>
+                            <option value="VS2">VS2</option>
+                            <option value="SI1">SI1</option>
+                            <option value="SI2">SI2</option>
+                            <option value="I1">I1 (Included)</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="price" class="form-label">Price</label>
+                        <input type="number" class="form-control" id="price" step="0.01" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="shape" class="form-label">Shape</label>
+                        <select class="form-select" id="shape" required>
+                            <option value="">Select Shape</option>
+                            <option value="Round">Round</option>
+                            <option value="Princess">Princess</option>
+                            <option value="Cushion">Cushion</option>
+                            <option value="Oval">Oval</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="polish" class="form-label">Polish</label>
+                        <select class="form-select" id="polish" required>
+                            <option value="">Select Polish</option>
+                            <option value="Excellent">Excellent</option>
+                            <option value="Very Good">Very Good</option>
+                            <option value="Good">Good</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Diamond</button>
+                </form>
+            </div>
+        </div>
+
+        <h2 class="mt-5">Diamond List</h2>
+        <table class="table table-striped mt-3">
+            <thead>
+                <tr>
+                    <th>Carat</th>
+                    <th>Cut</th>
+                    <th>Color</th>
+                    <th>Clarity</th>
+                    <th>Price</th>
+                    <th>Shape</th>
+                    <th>Polish</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="diamondList">
+                <!-- Diamond items will be loaded here -->
+            </tbody>
+        </table>
+
+        <div id="filteredResults" style="display: none;">
+            <h2 class="mt-5" id="filteredResultsTitle"></h2>
+            <table class="table table-striped mt-3">
+                <thead>
+                    <tr>
+                        <th>Carat</th>
+                        <th>Cut</th>
+                        <th>Color</th>
+                        <th>Clarity</th>
+                        <th>Price</th>
+                        <th>Shape</th>
+                        <th>Polish</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="filteredDiamondList">
+                    <!-- Filtered diamond items will be loaded here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+:root {
+    --primary-color: #4f46e5;
+    --secondary-color: #f3f4f6;
+    --text-color: #333;
+    --sidebar-bg: #fff;
+    --sidebar-width: 250px;
+}
+
+body {
+    overflow-x: hidden;
+    color: var(--text-color);
+}
+
+#wrapper {
+    display: flex;
+}
+
+#sidebar-wrapper {
+    width: var(--sidebar-width);
+    background-color: var(--sidebar-bg);
+    transition: margin-left 0.3s;
+    border-right: 1px solid #ddd;
+}
+
+#page-content-wrapper {
+    flex: 1;
+    padding-left: 1rem;
+    transition: margin-left 0.3s;
+}
+
+#wrapper.sb-sidenav-toggled #sidebar-wrapper {
+    margin-left: -250px;
+}
+
+.sidebar-heading {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.list-group-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: #555;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.list-group-item i {
+    width: 20px;
+    height: 20px;
+}
+
+.list-group-item:hover, .list-group-item.active {
+    background-color: var(--primary-color);
+    color: #fff;
+    border-left: 4px solid var(--primary-color);
+}
+
+.list-group-item:hover i, .list-group-item.active i {
+    color: #fff;
+}
+
+.card {
+    border: none;
+    box-shadow: 0 0 20px rgba(0,0,0,0.05);
+}
+
+#sidebarToggle {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.list-group .list-group-item[data-bs-toggle="collapse"]::after {
+    content: '';
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23333'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-size: 1rem;
+    transition: transform 0.2s;
+    margin-left: auto;
+}
+
+.list-group .list-group-item[data-bs-toggle="collapse"][aria-expanded="true"]::after {
+    transform: rotate(180deg);
+}
+
+.collapse .list-group-item {
+    background-color: #f8f9fa;
+}
+

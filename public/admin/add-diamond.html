@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Add Diamond - Diamond Inventory</title>
+
+  <!-- Google Font: Source Sans Pro -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="plugins/fontawesome-free/css/all.min.css">
+  <!-- Theme style -->
+  <link rel="stylesheet" href="dist/css/adminlte.min.css">
+</head>
+<body class="hold-transition sidebar-mini">
+<div class="wrapper">
+
+  <!-- Navbar -->
+  <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+    <!-- Left navbar links -->
+    <ul class="navbar-nav">
+      <li class="nav-item">
+        <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
+      </li>
+    </ul>
+  </nav>
+  <!-- /.navbar -->
+
+  <!-- Main Sidebar Container -->
+  <aside class="main-sidebar sidebar-dark-primary elevation-4">
+    <!-- Brand Logo -->
+    <a href="/admin/index.html" class="brand-link">
+      <span class="brand-text font-weight-light">Diamond Inventory</span>
+    </a>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <!-- Sidebar Menu -->
+      <nav class="mt-2">
+        <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+          <li class="nav-item">
+            <a href="/admin/index.html" class="nav-link">
+              <p>Dashboard</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="/admin/add-diamond.html" class="nav-link active">
+              <p>Add New Diamond</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link">
+              <p>
+                Cut-wise
+              </p>
+            </a>
+            <ul class="nav nav-treeview">
+              <li class="nav-item"><a href="#" class="nav-link filter-link" data-filter-type="cut" data-filter-value="Excellent"><p>Excellent</p></a></li>
+              <li class="nav-item"><a href="#" class="nav-link filter-link" data-filter-type="cut" data-filter-value="Very Good"><p>Very Good</p></a></li>
+              <li class="nav-item"><a href="#" class="nav-link filter-link" data-filter-type="cut" data-filter-value="Good"><p>Good</p></a></li>
+              <li class="nav-item"><a href="#" class="nav-link filter-link" data-filter-type="cut" data-filter-value="Fair"><p>Fair</p></a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link">
+              <p>
+                Shape-wise
+              </p>
+            </a>
+            <ul class="nav nav-treeview">
+                <li class="nav-item"><a href="#" class="nav-link filter-link" data-filter-type="shape" data-filter-value="Round"><p>Round</p></a></li>
+                <li class="nav-item"><a href="#" class="nav-link filter-link" data-filter-type="shape" data-filter-value="Princess"><p>Princess</p></a></li>
+                <li class="nav-item"><a href="#" class="nav-link filter-link" data-filter-type="shape" data-filter-value="Cushion"><p>Cushion</p></a></li>
+                <li class="nav-item"><a href="#" class="nav-link filter-link" data-filter-type="shape" data-filter-value="Oval"><p>Oval</p></a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link">
+              <p>
+                Price-wise
+              </p>
+            </a>
+            <ul class="nav nav-treeview">
+                <li class="nav-item"><a href="#" class="nav-link filter-link" data-filter-type="price" data-filter-value="0-1000"><p>$0 - $1000</p></a></li>
+                <li class="nav-item"><a href="#" class="nav-link filter-link" data-filter-type="price" data-filter-value="1000-5000"><p>$1000 - $5000</p></a></li>
+                <li class="nav-item"><a href="#" class="nav-link filter-link" data-filter-type="price" data-filter-value="5000-10000"><p>$5000 - $10000</p></a></li>
+                <li class="nav-item"><a href="#" class="nav-link filter-link" data-filter-type="price" data-filter-value="10000+"><p>$10000+</p></a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a href="/admin/users.html" class="nav-link">
+              <p>Users</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="/admin/report.html" class="nav-link">
+              <p>Report</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#" id="logoutBtn" class="nav-link">
+              <p>Logout</p>
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <!-- /.sidebar-menu -->
+    </div>
+    <!-- /.sidebar -->
+  </aside>
+
+  <!-- Content Wrapper. Contains page content -->
+  <div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <div class="content-header">
+      <div class="container-fluid">
+        <div class="row mb-2">
+          <div class="col-sm-6">
+            <h1 class="m-0">Add New Diamond</h1>
+          </div><!-- /.col -->
+        </div><!-- /.row -->
+      </div><!-- /.container-fluid -->
+    </div>
+    <!-- /.content-header -->
+
+    <!-- Main content -->
+    <div class="content">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-12">
+            <div class="card">
+              <div class="card-body">
+                <form id="addDiamondForm">
+                  <div class="mb-3">
+                      <label for="carat" class="form-label">Carat</label>
+                      <input type="number" class="form-control" id="carat" step="0.01" required>
+                  </div>
+                  <div class="mb-3">
+                      <label for="cut" class="form-label">Cut</label>
+                      <select class="form-select" id="cut" required>
+                          <option value="">Select Cut</option>
+                          <option value="Excellent">Excellent</option>
+                          <option value="Very Good">Very Good</option>
+                          <option value="Good">Good</option>
+                          <option value="Fair">Fair</option>
+                      </select>
+                  </div>
+                  <div class="mb-3">
+                      <label for="color" class="form-label">Color</label>
+                      <select class="form-select" id="color" required>
+                          <option value="">Select Color</option>
+                          <option value="D">D (Colorless)</option>
+                          <option value="E">E</option>
+                          <option value="F">F</option>
+                          <option value="G">G</option>
+                          <option value="H">H</option>
+                          <option value="I">I</option>
+                          <option value="J">J (Near Colorless)</option>
+                      </select>
+                  </div>
+                  <div class="mb-3">
+                      <label for="clarity" class="form-label">Clarity</label>
+                      <select class="form-select" id="clarity" required>
+                          <option value="">Select Clarity</option>
+                          <option value="FL">FL (Flawless)</option>
+                          <option value="IF">IF (Internally Flawless)</option>
+                          <option value="VVS1">VVS1</option>
+                          <option value="VVS2">VVS2</option>
+                          <option value="VS1">VS1</option>
+                          <option value="VS2">VS2</option>
+                          <option value="SI1">SI1</option>
+                          <option value="SI2">SI2</option>
+                          <option value="I1">I1 (Included)</option>
+                      </select>
+                  </div>
+                  <div class="mb-3">
+                      <label for="price" class="form-label">Price</label>
+                      <input type="number" class="form-control" id="price" step="0.01" required>
+                  </div>
+                  <div class="mb-3">
+                      <label for="shape" class="form-label">Shape</label>
+                      <select class="form-select" id="shape" required>
+                          <option value="">Select Shape</option>
+                          <option value="Round">Round</option>
+                          <option value="Princess">Princess</option>
+                          <option value="Cushion">Cushion</option>
+                          <option value="Oval">Oval</option>
+                      </select>
+                  </div>
+                  <div class="mb-3">
+                      <label for="polish" class="form-label">Polish</label>
+                      <select class="form-select" id="polish" required>
+                          <option value="">Select Polish</option>
+                          <option value="Excellent">Excellent</option>
+                          <option value="Very Good">Very Good</option>
+                          <option value="Good">Good</option>
+                      </select>
+                  </div>
+                  <div class="mb-3">
+                      <label for="kapan" class="form-label">Kapan</label>
+                      <input type="text" class="form-control" id="kapan" required>
+                  </div>
+                  <div class="mb-3">
+                      <label for="series_no" class="form-label">Series No.</label>
+                      <input type="text" class="form-control" id="series_no" required>
+                  </div>
+                  <button type="submit" class="btn btn-primary">Add Diamond</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- /.row -->
+      </div><!-- /.container-fluid -->
+    </div>
+    <!-- /.content -->
+  </div>
+  <!-- /.content-wrapper -->
+
+  <!-- Main Footer -->
+  <footer class="main-footer">
+  </footer>
+</div>
+<!-- ./wrapper -->
+
+<!-- REQUIRED SCRIPTS -->
+<!-- jQuery -->
+<script src="plugins/jquery/jquery.min.js"></script>
+<!-- Bootstrap 4 -->
+<script src="plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+<!-- AdminLTE App -->
+<script src="dist/js/adminlte.min.js"></script>
+<script src="/admin/script.js"></script>
+</body>
+</html>
